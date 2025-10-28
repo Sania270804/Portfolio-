@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Services</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Services grid layout */
+    .services-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* two equal columns */
+      gap: 20px 40px;
+      max-width: 800px;
+      margin: 30px auto;
+    }
+
+    .service-btn {
+      width: 100%;
+      padding: 14px 25px;
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: default;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .service-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      background: linear-gradient(135deg, #5b86e5, #36d1dc);
+    }
+
+    h1 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <section class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="index.html">Sania Shafique</a>
+      </div>
+      <nav class="site-nav">
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="content">
+    <h1>My Services</h1>
+    <div class="services-container">
+      <button class="service-btn">Web Design</button>
+      <button class="service-btn">Frontend Development</button>
+      <button class="service-btn">Backend Development</button>
+      <button class="service-btn">SEO Optimization</button>
+      <button class="service-btn">Graphic Design</button>
+      <button class="service-btn">UI/UX Prototyping</button>
+      <button class="service-btn">Database Management</button>
+      <button class="service-btn">Responsive Design</button>
+      <button class="service-btn">Content Creation</button>
+      <button class="service-btn">Portfolio Development</button>
+    </div>
+  </section>
+</body>
+</html>

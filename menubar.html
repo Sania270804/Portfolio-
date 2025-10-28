@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Text Editor Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    /* Menu Bar */
+    .menu-bar {
+      display: flex;
+      background: #333;
+      color: white;
+      padding: 10px;
+    }
+
+    .menu {
+      position: relative;
+      margin-right: 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Dropdown Hidden by Default */
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 35px;
+      left: 0;
+      background: #444;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      min-width: 150px;
+      z-index: 1000;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .dropdown li {
+      padding: 10px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .dropdown li:hover {
+      background: #555;
+    }
+
+    /* Show dropdown when menu is active */
+    .menu.active > .dropdown {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-bar">
+    <div class="menu">File
+      <ul class="dropdown">
+        <li>New</li>
+        <li>Open</li>
+        <li>Save</li>
+        <li>Save As</li>
+        <li>Print</li>
+        <li>Exit</li>
+      </ul>
+    </div>
+
+    <div class="menu">Edit
+      <ul class="dropdown">
+        <li>Undo</li>
+        <li>Redo</li>
+        <li>Cut</li>
+        <li>Copy</li>
+        <li>Paste</li>
+        <li>Find</li>
+        <li>Replace</li>
+      </ul>
+    </div>
+
+    <div class="menu">View
+      <ul class="dropdown">
+        <li>Zoom In</li>
+        <li>Zoom Out</li>
+        <li>Full Screen</li>
+      </ul>
+    </div>
+
+    <div class="menu">Format
+      <ul class="dropdown">
+        <li>Font</li>
+        <li>Size</li>
+        <li>Color</li>
+        <li>Alignment</li>
+      </ul>
+    </div>
+
+    <div class="menu">Help
+      <ul class="dropdown">
+        <li>Help Topics</li>
+        <li>About</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // When a menu is clicked
+    document.querySelectorAll('.menu').forEach(menu => {
+      menu.addEventListener('click', function (e) {
+        e.stopPropagation(); // Don't trigger document click
+
+        // Close all other menus
+        document.querySelectorAll('.menu').forEach(m => {
+          if (m !== this) m.classList.remove('active');
+        });
+
+        // Toggle this one
+        this.classList.toggle('active');
+      });
+    });
+
+    // Close all menus when clicking outside
+    document.addEventListener('click', function () {
+      document.querySelectorAll('.menu').forEach(menu => {
+        menu.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
